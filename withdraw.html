@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Withdraw - Raja Luck VIP</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #f7f8fc; color: #333; padding-bottom: 80px; overflow-x: hidden; }
+        .header { background: linear-gradient(135deg, #6c5ce7, #a29bfe); padding: 15px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; color: white; box-shadow: 0 4px 10px rgba(108, 92, 231, 0.2); }
+        .header i { font-size: 20px; cursor: pointer; padding: 5px; }
+        .header-title { font-size: 18px; font-weight: 900; letter-spacing: 0.5px; }
+        .header-link { font-size: 12px; font-weight: bold; color: #fff; text-decoration: none; background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 20px; }
+        .container { padding: 15px; }
+        .balance-card { background: linear-gradient(135deg, #141124, #2d3436); border-radius: 18px; padding: 25px 20px; color: #f1c40f; position: relative; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); border: 1px solid #333;}
+        .bal-label { font-size: 11px; text-transform: uppercase; color: #a4b0be; margin-bottom: 5px; font-weight: bold; }
+        .bal-amount { font-size: 36px; font-weight: 900; color: #f6c745; margin-bottom: 15px; }
+        .wager-box { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+        .wager-text { font-size: 12px; color: #fff; font-weight: bold; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;}
+        .wager-text i { color: #f6c745; }
+        .progress-bg { width: 100%; height: 8px; background: #333; border-radius: 10px; overflow: hidden; margin-bottom: 8px;}
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #ff4757, #ff6b81); width: 0%; transition: 0.5s; }
+        .wager-alert { font-size: 11px; color: #ff4757; font-weight: bold; background: rgba(255, 71, 87, 0.1); padding: 8px; border-radius: 6px; text-align: center;}
+        
+        .sec-title { font-size: 14px; font-weight: 900; color: #2f3542; margin-bottom: 15px; display: flex; align-items: center; gap: 6px; }
+        .sec-title::before { content: ''; width: 4px; height: 14px; background: #6c5ce7; border-radius: 2px; }
+        
+        .method-container { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px;}
+        .method-card { min-width: 140px; background: white; border-radius: 12px; border: 2px solid #dfe4ea; padding: 15px; text-align: center; cursor: pointer; transition: 0.2s;}
+        .method-card.active { border-color: #6c5ce7; background: #f0edff; }
+        .method-icon { font-size: 24px; color: #6c5ce7; margin-bottom: 8px; }
+        .method-name { font-size: 12px; font-weight: bold; color: #2f3542; }
+        
+        .add-bank-btn { background: white; border: 2px dashed #6c5ce7; border-radius: 12px; padding: 15px; text-align: center; font-size: 13px; font-weight: bold; color: #6c5ce7; cursor: pointer; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        
+        /* SAVED ACCOUNT UI */
+        .saved-account { background: linear-gradient(135deg, #f0edff, #e0dbf8); border: 1px solid #6c5ce7; border-radius: 12px; padding: 15px; margin-bottom: 20px; display: none; align-items: center; justify-content: space-between;}
+        .acc-info h4 { font-size: 14px; color: #2f3542; margin-bottom: 2px;}
+        .acc-info p { font-size: 11px; color: #6c5ce7; font-weight: bold;}
+        .bound-badge { background: #6c5ce7; color: white; padding: 4px 8px; border-radius: 20px; font-size: 10px; font-weight: bold; }
+
+        .input-box { background: white; border-radius: 12px; padding: 15px; margin-bottom: 20px; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; font-size: 12px; font-weight: bold; color: #747d8c; margin-bottom: 8px; }
+        .custom-input { display: flex; align-items: center; background: #f8f9fa; border: 1px solid #dfe4ea; border-radius: 10px; padding: 10px 15px; }
+        .custom-input span, .custom-input i { font-size: 18px; color: #6c5ce7; margin-right: 10px; }
+        .custom-input input { flex: 1; border: none; background: transparent; font-size: 16px; font-weight: bold; outline: none; }
+        .max-btn { font-size: 12px; color: #ff4757; font-weight: bold; cursor: pointer; padding-left: 10px; border-left: 1px solid #dfe4ea; }
+        
+        .btn-submit { width: 100%; background: linear-gradient(135deg, #6c5ce7, #a29bfe); color: white; border: none; padding: 18px; border-radius: 30px; font-size: 16px; font-weight: 900; text-transform: uppercase; cursor: pointer; }
+        .btn-submit:disabled { background: #ced6e0; cursor: not-allowed; }
+        
+        .instruction-box { background: #fff0f1; border-radius: 12px; padding: 15px; margin-top: 20px; border: 1px dashed #ffcad1; }
+        .inst-title { font-size: 12px; font-weight: bold; color: #ff4757; margin-bottom: 10px; display: flex; align-items: center; gap: 5px; }
+        .inst-list { font-size: 11px; color: #747d8c; line-height: 1.6; padding-left: 15px; font-weight: 500; }
+        
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 200; align-items: flex-end; }
+        .modal-content { background: white; width: 100%; padding: 25px 20px; border-radius: 20px 20px 0 0; }
+        .modal-title { font-size: 16px; font-weight: 900; margin-bottom: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <i class="fas fa-chevron-left" onclick="window.location.href='my.html'"></i>
+        <div class="header-title">Withdraw</div>
+        <a href="withdraw_history.html" class="header-link">Records</a>
+    </div>
+
+    <div class="container">
+        <div class="balance-card">
+            <div class="bal-label"><i class="fas fa-wallet" style="color:#f6c745;"></i> Available Balance</div>
+            <div class="bal-amount">₹ <span id="currentBal">0.00</span></div>
+            <div class="wager-box">
+                <div class="wager-text"><i class="fas fa-shield-alt"></i> 3X Wagering Status</div>
+                <div class="progress-bg"><div class="progress-fill" id="wagerBar"></div></div>
+                <div class="wager-alert" id="wagerAlert">Pending Wagering: ₹<span id="wagerRem">0</span></div>
+            </div>
+        </div>
+
+        <div class="sec-title" id="titleMethod">Select Payout Method</div>
+        
+        <div class="method-container" id="methodSelector">
+            <div class="method-card active" onclick="selectMethod('Bank')" id="cardBank">
+                <div class="method-icon"><i class="fas fa-university"></i></div>
+                <div class="method-name">Bank Account</div>
+            </div>
+            <div class="method-card" onclick="selectMethod('UPI')" id="cardUPI">
+                <div class="method-icon"><i class="fas fa-mobile-alt"></i></div>
+                <div class="method-name">UPI ID</div>
+            </div>
+        </div>
+
+        <div class="add-bank-btn" id="btnAddAcc" onclick="openModal()">
+            <i class="fas fa-plus"></i> Add Withdrawal Account
+        </div>
+
+        <div class="saved-account" id="savedAcc">
+            <div class="acc-info">
+                <h4 id="dispAccName">Bank Name</h4>
+                <p id="dispAccNo">**** **** 1234</p>
+            </div>
+            <div class="bound-badge"><i class="fas fa-link"></i> Bound</div>
+        </div>
+
+        <div class="input-box">
+            <div class="input-group">
+                <label>Withdrawal Amount (₹)</label>
+                <div class="custom-input">
+                    <span>₹</span>
+                    <input type="number" id="wdAmount" placeholder="Min ₹110">
+                    <div class="max-btn" onclick="setMax()">MAX</div>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Withdrawal Password</label>
+                <div class="custom-input">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="wdPass" placeholder="Enter Login Password">
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-submit" id="btnWithdraw" onclick="processWithdraw()">Withdraw Now</button>
+
+        <div class="instruction-box">
+            <div class="inst-title"><i class="fas fa-list-ul"></i> Withdrawal Rules</div>
+            <ul class="inst-list">
+                <li>Minimum withdrawal is <b>₹110</b>.</li>
+                <li>Daily withdrawal limit: <b>3 times per day</b>.</li>
+                <li><b>3X Wagering:</b> You must bet 3x of your total deposited amount before withdrawing.</li>
+                <li>A <b>2% tax</b> fee will be deducted on every withdrawal.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="accModal">
+        <div class="modal-content">
+            <div class="modal-title" id="modalTitle">Bind Bank Account</div>
+            <div id="bankForm">
+                <div class="input-group"><label>Actual Name</label><div class="custom-input"><input type="text" id="bName"></div></div>
+                <div class="input-group"><label>Account Number</label><div class="custom-input"><input type="number" id="bAcc"></div></div>
+                <div class="input-group"><label>IFSC Code</label><div class="custom-input"><input type="text" id="bIfsc"></div></div>
+            </div>
+            <div id="upiForm" style="display:none;">
+                <div class="input-group"><label>Actual Name</label><div class="custom-input"><input type="text" id="uName"></div></div>
+                <div class="input-group"><label>UPI ID</label><div class="custom-input"><input type="text" id="uId"></div></div>
+            </div>
+            <button class="btn-submit" style="margin-top:20px;" onclick="saveAccount()">Save & Bind</button>
+            <div style="text-align:center; margin-top:15px; color:#a4b0be; font-size:12px; cursor:pointer;" onclick="closeModal()">Cancel</div>
+        </div>
+    </div>
+
+    <script>
+        // MASTER VARIABLES
+        var bal = Number(localStorage.getItem('r_bal') || 0);
+        var wagerTarget = Number(localStorage.getItem('r_wager_target') || 0);
+        var wagerDone = Number(localStorage.getItem('r_wagered') || 0);
+        var remainingWager = wagerTarget - wagerDone;
+        if(remainingWager < 0) remainingWager = 0;
+
+        var currentMethod = 'Bank';
+        var hasAccount = false;
+        var savedPayoutDetails = ""; 
+
+        document.getElementById("currentBal").innerText = bal.toFixed(2);
+        updateWageringUI();
+
+        // 🚨 LOAD SAVED ACCOUNT IF EXISTS 🚨
+        var existingAccount = localStorage.getItem('r_saved_account');
+        if(existingAccount) {
+            var accData = JSON.parse(existingAccount);
+            hasAccount = true;
+            savedPayoutDetails = accData.payoutInfo;
+            
+            document.getElementById("dispAccName").innerText = accData.name;
+            document.getElementById("dispAccNo").innerText = accData.displayNo;
+            
+            // Hide selection tools, show bound account
+            document.getElementById("methodSelector").style.display = "none";
+            document.getElementById("titleMethod").style.display = "none";
+            document.getElementById("btnAddAcc").style.display = "none";
+            document.getElementById("savedAcc").style.display = "flex";
+        }
+
+        // SMART WAGERING UI
+        function updateWageringUI() {
+            if(remainingWager === 0) {
+                document.getElementById("wagerBar").style.width = "100%";
+                document.getElementById("wagerBar").style.background = "linear-gradient(90deg, #2ed573, #1eb861)";
+                document.getElementById("wagerAlert").style.display = "none";
+                document.getElementById("btnWithdraw").disabled = false;
+                document.getElementById("btnWithdraw").innerText = "Withdraw Now";
+            } else {
+                var perc = (wagerDone / wagerTarget) * 100;
+                document.getElementById("wagerBar").style.width = perc + "%";
+                document.getElementById("wagerAlert").style.display = "block";
+                document.getElementById("wagerRem").innerText = remainingWager.toFixed(2);
+                document.getElementById("btnWithdraw").disabled = true;
+                document.getElementById("btnWithdraw").innerText = "Wagering Incomplete";
+            }
+        }
+
+        function setMax() { document.getElementById("wdAmount").value = Math.floor(bal); }
+
+        function selectMethod(method) {
+            currentMethod = method;
+            document.getElementById("cardBank").classList.remove('active');
+            document.getElementById("cardUPI").classList.remove('active');
+            document.getElementById("card" + method).classList.add('active');
+            
+            if(method === 'Bank') {
+                document.getElementById("modalTitle").innerText = "Bind Bank Account";
+                document.getElementById("bankForm").style.display = "block";
+                document.getElementById("upiForm").style.display = "none";
+            } else {
+                document.getElementById("modalTitle").innerText = "Bind UPI ID";
+                document.getElementById("bankForm").style.display = "none";
+                document.getElementById("upiForm").style.display = "block";
+            }
+        }
+
+        function openModal() { document.getElementById("accModal").style.display = "flex"; }
+        function closeModal() { document.getElementById("accModal").style.display = "none"; }
+
+        function saveAccount() {
+            hasAccount = true;
+            document.getElementById("accModal").style.display = "none";
+            
+            var accData = {}; // Object to save to local storage
+
+            if(currentMethod === 'Bank') {
+                var name = document.getElementById("bName").value || "Unknown";
+                var ac = document.getElementById("bAcc").value || "0000";
+                var ifsc = document.getElementById("bIfsc").value || "N/A";
+                
+                accData = {
+                    name: name,
+                    displayNo: "Ac No: **** " + ac.slice(-4),
+                    payoutInfo: `Bank A/C: <b>${ac}</b><br>IFSC: <b>${ifsc}</b><br>Name: ${name}`
+                };
+            } else {
+                var name = document.getElementById("uName").value || "Unknown";
+                var upiId = document.getElementById("uId").value || "Unknown";
+                
+                accData = {
+                    name: name,
+                    displayNo: upiId,
+                    payoutInfo: `UPI ID: <b>${upiId}</b><br>Name: ${name}`
+                };
+            }
+
+            // 🚨 SAVE PERMANENTLY IN BROWSER 🚨
+            localStorage.setItem('r_saved_account', JSON.stringify(accData));
+            savedPayoutDetails = accData.payoutInfo;
+
+            // UPDATE UI
+            document.getElementById("dispAccName").innerText = accData.name;
+            document.getElementById("dispAccNo").innerText = accData.displayNo;
+            
+            document.getElementById("methodSelector").style.display = "none";
+            document.getElementById("titleMethod").style.display = "none";
+            document.getElementById("btnAddAcc").style.display = "none";
+            document.getElementById("savedAcc").style.display = "flex";
+        }
+
+        function processWithdraw() {
+            if(!hasAccount) { alert("Please Bind a Withdrawal Account First!"); return; }
+            var amt = Number(document.getElementById("wdAmount").value);
+            var pass = document.getElementById("wdPass").value;
+
+            if(amt < 110) { alert("Minimum withdrawal is ₹110"); return; }
+            if(amt > bal) { alert("Insufficient Balance!"); return; }
+            if(pass === "") { alert("Please enter password!"); return; }
+
+            bal -= amt;
+            localStorage.setItem('r_bal', bal);
+            
+            var reqs = JSON.parse(localStorage.getItem("admin_withdraws") || "[]");
+            reqs.push({ 
+                amt: amt, 
+                status: "Pending", 
+                time: new Date().toLocaleString(),
+                payoutInfo: savedPayoutDetails 
+            });
+            localStorage.setItem("admin_withdraws", JSON.stringify(reqs));
+
+            localStorage.setItem('r_wager_target', 0);
+            localStorage.setItem('r_wagered', 0);
+
+            alert("✅ Withdrawal submitted successfully!\nPlease wait for Admin approval.");
+            window.location.href = "my.html";
+        }
+    </script>
+</body>
+</html>

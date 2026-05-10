@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Invitation Bonus - Raja Luck</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Arial', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #f5f5f9; color: #333; padding-bottom: 30px; }
+
+        /* HEADER */
+        .header { background: #3b236d; padding: 15px; display: flex; align-items: center; justify-content: center; position: sticky; top: 0; z-index: 100; color: white; height: 55px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);}
+        .back-btn { position: absolute; left: 15px; font-size: 18px; cursor: pointer; color: white; }
+        .header-title { font-size: 18px; font-weight: bold; }
+
+        /* BANNER */
+        .banner { background: linear-gradient(135deg, #ff7b54, #ff5252); padding: 30px 20px; color: white; text-align: center; border-radius: 0 0 15px 15px; }
+        .banner-title { font-size: 22px; font-weight: 900; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .banner-sub { font-size: 12px; opacity: 0.9; line-height: 1.5; }
+
+        .container { padding: 15px; margin-top: 5px;}
+
+        /* BONUS CARD EXACT MATCH */
+        .bonus-card { background: white; border-radius: 12px; padding: 15px; margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid #f1f2f6; }
+        
+        .bc-title { font-size: 14px; font-weight: 900; color: #2f3542; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f1f2f6; padding-bottom: 10px; }
+        .bc-title i { color: #ff5252; font-size: 16px; }
+
+        .info-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; }
+        .info-lbl { color: #747d8c; }
+        .info-val { font-weight: bold; color: #2f3542; }
+        .info-val.highlight { color: #ff5252; font-size: 16px; font-weight: 900; }
+
+        /* PROGRESS BAR */
+        .progress-box { display: flex; align-items: center; gap: 10px; margin-top: 15px; margin-bottom: 15px; }
+        .p-bar-bg { flex: 1; height: 8px; background: #f1f2f6; border-radius: 10px; overflow: hidden; position: relative; }
+        .p-bar-fill { height: 100%; background: linear-gradient(90deg, #ff7b54, #ff5252); width: 0%; border-radius: 10px; } /* Width 0% means no data yet */
+        .p-text { font-size: 12px; font-weight: bold; color: #a4b0be; min-width: 35px; text-align: right; }
+
+        /* BUTTON (Disabled state because user hasn't completed it) */
+        .btn-status { width: 100%; padding: 12px; border-radius: 25px; font-size: 14px; font-weight: bold; border: none; text-align: center; }
+        .btn-unfinished { background: #f1f2f6; color: #a4b0be; cursor: not-allowed; }
+        .btn-finish { background: linear-gradient(90deg, #ff7b54, #ff5252); color: white; cursor: pointer; box-shadow: 0 4px 10px rgba(255, 82, 82, 0.3); }
+
+        /* RULES BOX */
+        .rules-box { background: white; border-radius: 12px; padding: 20px 15px; margin-top: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        .rule-title { display: flex; align-items: center; font-size: 14px; font-weight: 900; color: #333; margin-bottom: 15px; gap: 8px;}
+        .red-bar { width: 4px; height: 16px; background: #ff5252; border-radius: 2px; }
+        .rule-list { list-style: none; }
+        .rule-list li { font-size: 12px; color: #747d8c; line-height: 1.6; margin-bottom: 10px; position: relative; padding-left: 15px; }
+        .rule-list li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; background: #a4b0be; border-radius: 50%; }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <i class="fas fa-chevron-left back-btn" onclick="window.history.back()"></i>
+        <div class="header-title">Invitation bonus</div>
+    </div>
+
+    <div class="banner">
+        <div class="banner-title">Invite Friends to Recharge</div>
+        <div class="banner-sub">Invite friends to join the game, recharge and get huge bonuses! Up to 1000 valid members rewards!</div>
+    </div>
+
+    <div class="container">
+
+        <div class="bonus-card">
+            <div class="bc-title"><i class="fas fa-user-plus"></i> Invite 1 friends</div>
+            <div class="info-row"><span class="info-lbl">Recharge amount</span><span class="info-val">₹300.00</span></div>
+            <div class="info-row"><span class="info-lbl">Bonus</span><span class="info-val highlight">₹97.00</span></div>
+            <div class="progress-box">
+                <div class="p-bar-bg"><div class="p-bar-fill" style="width: 0%;"></div></div>
+                <div class="p-text">0/1</div>
+            </div>
+            <button class="btn-status btn-unfinished">Unfinished</button>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bc-title"><i class="fas fa-user-friends"></i> Invite 3 friends</div>
+            <div class="info-row"><span class="info-lbl">Recharge amount</span><span class="info-val">₹300.00</span></div>
+            <div class="info-row"><span class="info-lbl">Bonus</span><span class="info-val highlight">₹291.00</span></div>
+            <div class="progress-box">
+                <div class="p-bar-bg"><div class="p-bar-fill" style="width: 0%;"></div></div>
+                <div class="p-text">0/3</div>
+            </div>
+            <button class="btn-status btn-unfinished">Unfinished</button>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bc-title"><i class="fas fa-users"></i> Invite 10 friends</div>
+            <div class="info-row"><span class="info-lbl">Recharge amount</span><span class="info-val">₹300.00</span></div>
+            <div class="info-row"><span class="info-lbl">Bonus</span><span class="info-val highlight">₹970.00</span></div>
+            <div class="progress-box">
+                <div class="p-bar-bg"><div class="p-bar-fill" style="width: 0%;"></div></div>
+                <div class="p-text">0/10</div>
+            </div>
+            <button class="btn-status btn-unfinished">Unfinished</button>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bc-title"><i class="fas fa-users"></i> Invite 30 friends</div>
+            <div class="info-row"><span class="info-lbl">Recharge amount</span><span class="info-val">₹300.00</span></div>
+            <div class="info-row"><span class="info-lbl">Bonus</span><span class="info-val highlight">₹2,910.00</span></div>
+            <div class="progress-box">
+                <div class="p-bar-bg"><div class="p-bar-fill" style="width: 0%;"></div></div>
+                <div class="p-text">0/30</div>
+            </div>
+            <button class="btn-status btn-unfinished">Unfinished</button>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bc-title"><i class="fas fa-users"></i> Invite 100 friends</div>
+            <div class="info-row"><span class="info-lbl">Recharge amount</span><span class="info-val">₹300.00</span></div>
+            <div class="info-row"><span class="info-lbl">Bonus</span><span class="info-val highlight">₹9,700.00</span></div>
+            <div class="progress-box">
+                <div class="p-bar-bg"><div class="p-bar-fill" style="width: 0%;"></div></div>
+                <div class="p-text">0/100</div>
+            </div>
+            <button class="btn-status btn-unfinished">Unfinished</button>
+        </div>
+
+        <div class="bonus-card">
+            <div class="bc-title"><i class="fas fa-users"></i> Invite 1000 friends</div>
+            <div class="info-row"><span class="info-lbl">Recharge amount</span><span class="info-val">₹300.00</span></div>
+            <div class="info-row"><span class="info-lbl">Bonus</span><span class="info-val highlight">₹97,000.00</span></div>
+            <div class="progress-box">
+                <div class="p-bar-bg"><div class="p-bar-fill" style="width: 0%;"></div></div>
+                <div class="p-text">0/1000</div>
+            </div>
+            <button class="btn-status btn-unfinished">Unfinished</button>
+        </div>
+
+        <div class="rules-box">
+            <div class="rule-title"><div class="red-bar"></div> Activity Rules</div>
+            <ul class="rule-list">
+                <li>1. The invited friend needs to bind their bank card and complete a single recharge of ₹300 or more.</li>
+                <li>2. Only when the invited friend completes the recharge task will they be counted as a valid subordinate.</li>
+                <li>3. The bonus will be calculated automatically based on the number of your valid subordinates.</li>
+                <li>4. When you meet the requirements, the button will turn red, and you can click "To receive" to claim the bonus.</li>
+                <li>5. The final interpretation right of this activity belongs to the platform.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>

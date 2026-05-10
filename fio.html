@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flip Coin - Raja Luck</title>
+    
+    <style>
+        /* 🚨 FULL BLACK THEME 🚨 */
+        body { margin: 0; padding: 0; background-color: #000000; color: #ffffff; font-family: Arial, sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
+        
+        /* Header */
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background-color: #111; border-bottom: 1px solid #333; }
+        .logo { font-size: 20px; font-weight: 900; color: #f1c40f; font-family: 'Impact', sans-serif; letter-spacing: 1px;}
+        .bal-box { font-size: 14px; font-weight: bold; color: #2ecc71; background: #222; padding: 5px 12px; border-radius: 20px; border: 1px solid #444;}
+        
+        /* History Bar */
+        .history { display: flex; gap: 8px; padding: 10px; overflow-x: auto; background: #0a0a0a; border-bottom: 1px solid #222;}
+        .badge { min-width: 25px; text-align: center; padding: 5px 8px; border-radius: 5px; font-size: 12px; font-weight: bold; }
+        .badge-h { background: #f39c12; color: #000; }
+        .badge-t { background: #3498db; color: #fff; }
+
+        /* 🚨 GAME CANVAS & GOLDEN COIN 🚨 */
+        .game-area { height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; background: radial-gradient(circle, #222 0%, #000 70%);}
+        
+        .coin-container { width: 160px; height: 160px; perspective: 1000px; margin-bottom: 20px;}
+        
+        .coin { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; border-radius: 50%; box-shadow: 0 10px 30px rgba(241, 196, 15, 0.4); transition: transform 2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        
+        /* Coin Faces (Gold Gradient) */
+        .coin-face { position: absolute; width: 100%; height: 100%; border-radius: 50%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; color: #5c4000; text-shadow: 1px 1px 2px rgba(255,255,255,0.8); border: 8px solid #c29b0c; background: radial-gradient(circle, #ffeaa7 0%, #f1c40f 60%, #e67e22 100%); box-sizing: border-box;}
+        
+        .face-head { transform: rotateY(0deg); }
+        .face-tail { transform: rotateY(180deg); }
+        
+        .status-text { font-size: 20px; font-weight: bold; color: #fff; text-shadow: 0 2px 5px #000; min-height: 25px;}
+
+        /* 🚨 BETTING CONTROLS 🚨 */
+        .controls { padding: 15px; background: #111; border-top: 1px solid #333; border-radius: 20px 20px 0 0; margin-top: -10px; position: relative; z-index: 10;}
+        
+        .input-row { display: flex; justify-content: space-between; align-items: center; background: #000; border-radius: 8px; padding: 5px; margin-bottom: 15px; border: 1px solid #444;}
+        .btn-pm { background: transparent; border: none; color: #f1c40f; font-size: 24px; padding: 5px 15px; cursor: pointer; font-weight: bold;}
+        .bet-input { background: transparent; border: none; color: #fff; font-size: 20px; font-weight: bold; text-align: center; width: 100%; outline: none; }
+        
+        .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 15px;}
+        .q-btn { background: #222; border: 1px solid #444; color: #ccc; padding: 8px 0; border-radius: 5px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        
+        .action-row { display: flex; gap: 15px; margin-bottom: 10px;}
+        .btn-action { flex: 1; padding: 15px 0; border: none; border-radius: 10px; font-size: 22px; font-weight: 900; color: #000; cursor: pointer; text-transform: uppercase; box-shadow: 0 5px 0 rgba(0,0,0,0.5); transition: 0.1s;}
+        .btn-action:active { transform: translateY(5px); box-shadow: 0 0 0 transparent; }
+        
+        .btn-head { background: linear-gradient(to bottom, #f1c40f, #e67e22); }
+        .btn-tail { background: linear-gradient(to bottom, #3498db, #2980b9); color: #fff;}
+        
+        /* Auto Mode Buttons */
+        .auto-row { display: flex; gap: 10px; }
+        .btn-auto { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #fff; background: #333; border: 1px solid #555; }
+        .btn-auto-stop { width: 100%; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: #fff; background: #e74c3c; border: 1px solid #c0392b; font-size: 16px;}
+
+        .disabled { opacity: 0.5; pointer-events: none; filter: grayscale(100%);}
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div onclick="window.history.back()" style="font-size:24px; cursor:pointer; color:#888;">&lsaquo;</div>
+        <div class="logo">BLOCK COIN</div>
+        <div class="bal-box">₹ <span id="balance">0.00</span></div>
+    </div>
+
+    <div class="history" id="historyBox">
+        <span class="badge badge-h">H</span>
+        <span class="badge badge-t">T</span>
+    </div>
+
+    <div class="game-area">
+        <div class="coin-container">
+            <div class="coin" id="coin">
+                <div class="coin-face face-head">HEAD</div>
+                <div class="coin-face face-tail">TAIL</div>
+            </div>
+        </div>
+
+        <div class="status-text" id="statusMsg">Place your bet!</div>
+    </div>
+
+    <div class="controls">
+        <div style="font-size: 12px; color:#888; margin-bottom:5px; text-align:center;">Select Amount:</div>
+        
+        <div class="input-row" id="inputBox">
+            <button class="btn-pm" onclick="chgBet(-10)">-</button>
+            <input type="number" id="betInput" class="bet-input" value="10" onkeyup="checkMin()">
+            <button class="btn-pm" onclick="chgBet(10)">+</button>
+        </div>
+        
+        <div class="quick-row" id="quickBox">
+            <button class="q-btn" onclick="setBet(10)">₹10</button>
+            <button class="q-btn" onclick="setBet(50)">₹50</button>
+            <button class="q-btn" onclick="setBet(100)">₹100</button>
+            <button class="q-btn" onclick="setBet(500)">₹500</button>
+        </div>
+
+        <div class="action-row" id="manualControls">
+            <button class="btn-action btn-head" id="btnHead" onclick="playGame('HEAD')">HEAD</button>
+            <button class="btn-action btn-tail" id="btnTail" onclick="playGame('TAIL')">TAIL</button>
+        </div>
+
+        <div class="auto-row" id="autoStartControls">
+            <button class="btn-auto" onclick="startAuto('HEAD')">🔄 AUTO HEAD</button>
+            <button class="btn-auto" onclick="startAuto('TAIL')">🔄 AUTO TAIL</button>
+        </div>
+        
+        <div class="auto-row" id="autoStopControls" style="display:none;">
+            <button class="btn-auto-stop" onclick="stopAuto()">🛑 STOP AUTO PLAY</button>
+        </div>
+
+        <div style="text-align:center; font-size:11px; color:#666; margin-top:10px;">Payout: 1.94x</div>
+    </div>
+
+    <script>
+        // --- MAIN WALLET SYNC (`r_bal`) ---
+        var mem = {};
+        function saveDb(k, v) { try { localStorage.setItem(k, v); } catch(e) { mem[k] = v; } }
+        function getDb(k) { try { return localStorage.getItem(k) || mem[k]; } catch(e) { return mem[k] || null; } }
+
+        var bal = 0.00; 
+        function syncBal() {
+            var b = getDb('r_bal'); 
+            if(b) bal = Number(b); else { saveDb('r_bal', 1000); bal = 1000; } 
+            document.getElementById("balance").innerText = bal.toFixed(2);
+        }
+        function saveBalance() {
+            saveDb('r_bal', bal);
+            document.getElementById("balance").innerText = bal.toFixed(2);
+        }
+        syncBal();
+
+        // Variables
+        var betAmt = 10;
+        var isFlipping = false;
+        var currentRotation = 0;
+        
+        // Auto Mode Variables
+        var isAutoPlaying = false;
+        var autoChoice = "";
+        var autoTimer = null;
+
+        var elCoin = document.getElementById("coin");
+        var elStatus = document.getElementById("statusMsg");
+        var btnHead = document.getElementById("btnHead");
+        var btnTail = document.getElementById("btnTail");
+
+        // Betting Functions
+        window.checkMin = function() {
+            var val = parseInt(document.getElementById("betInput").value);
+            if(isNaN(val) || val < 10) val = 10;
+            betAmt = val;
+        }
+        window.chgBet = function(val) {
+            if(isFlipping || isAutoPlaying) return;
+            betAmt += val;
+            if(betAmt < 10) betAmt = 10;
+            document.getElementById("betInput").value = betAmt;
+        }
+        window.setBet = function(val) {
+            if(isFlipping || isAutoPlaying) return;
+            betAmt = val;
+            document.getElementById("betInput").value = betAmt;
+        }
+
+        // 🚨 60% Company, 40% User Logic 🚨
+        function getRiggedOutcome(userChoice) {
+            var winChance = 0.40; 
+            var isUserWin = Math.random() < winChance;
+
+            if (isUserWin) {
+                return userChoice; 
+            } else {
+                return userChoice === "HEAD" ? "TAIL" : "HEAD"; 
+            }
+        }
+
+        // --- AUTO MODE LOGIC ---
+        window.startAuto = function(choice) {
+            if(isFlipping) return;
+            checkMin();
+            
+            if(bal < betAmt) {
+                alert("Low Balance! Please Deposit.");
+                return;
+            }
+
+            isAutoPlaying = true;
+            autoChoice = choice;
+            
+            // Switch UI
+            document.getElementById("autoStartControls").style.display = "none";
+            document.getElementById("autoStopControls").style.display = "flex";
+            document.getElementById("inputBox").classList.add("disabled");
+            document.getElementById("quickBox").classList.add("disabled");
+            btnHead.classList.add("disabled");
+            btnTail.classList.add("disabled");
+            
+            // Start Loop
+            playGame(autoChoice);
+        }
+
+        window.stopAuto = function() {
+            isAutoPlaying = false;
+            clearTimeout(autoTimer);
+            
+            // Revert UI
+            document.getElementById("autoStartControls").style.display = "flex";
+            document.getElementById("autoStopControls").style.display = "none";
+            document.getElementById("inputBox").classList.remove("disabled");
+            document.getElementById("quickBox").classList.remove("disabled");
+            
+            if(!isFlipping) {
+                btnHead.classList.remove("disabled");
+                btnTail.classList.remove("disabled");
+                elStatus.innerText = "Auto Stopped.";
+                elStatus.style.color = "#fff";
+            }
+        }
+
+        // --- CORE GAME ENGINE ---
+        window.playGame = function(userChoice) {
+            checkMin();
+            
+            if(bal < betAmt) {
+                alert("Low Balance! Please Deposit.");
+                if(isAutoPlaying) stopAuto();
+                return;
+            }
+
+            // Deduct Bet
+            bal -= betAmt;
+            saveBalance();
+
+            isFlipping = true;
+            btnHead.classList.add("disabled");
+            btnTail.classList.add("disabled");
+            
+            elStatus.innerText = isAutoPlaying ? `Auto Flipping (${userChoice})...` : "Flipping...";
+            elStatus.style.color = "#f1c40f";
+
+            var finalOutcome = getRiggedOutcome(userChoice);
+
+            var spins = 5; 
+            var extraDegree = (finalOutcome === "HEAD") ? 0 : 180;
+            currentRotation += (spins * 360) + extraDegree;
+            
+            var absoluteRot = currentRotation % 360;
+            if (finalOutcome === "HEAD" && absoluteRot !== 0) currentRotation += 180;
+            else if (finalOutcome === "TAIL" && absoluteRot === 0) currentRotation += 180;
+
+            elCoin.style.transform = `rotateY(${currentRotation}deg)`;
+
+            // Wait 2s for animation
+            setTimeout(function() {
+                handleResult(userChoice, finalOutcome);
+            }, 2000);
+        }
+
+        function handleResult(userChoice, outcome) {
+            isFlipping = false;
+            addHistory(outcome);
+
+            if (userChoice === outcome) {
+                var winAmt = betAmt * 1.94; // 1.94x payout (GST covered silently)
+                bal += winAmt;
+                saveBalance();
+                
+                elStatus.innerText = "WON! ₹" + winAmt.toFixed(2);
+                elStatus.style.color = "#2ecc71";
+            } else {
+                elStatus.innerText = "LOST!";
+                elStatus.style.color = "#e74c3c";
+            }
+
+            // If Auto Mode is ON, loop the game after 1.5 seconds
+            if(isAutoPlaying) {
+                autoTimer = setTimeout(function() {
+                    if(isAutoPlaying) { // Double check if user pressed stop during wait
+                        playGame(autoChoice);
+                    }
+                }, 1500);
+            } else {
+                btnHead.classList.remove("disabled");
+                btnTail.classList.remove("disabled");
+            }
+        }
+
+        function addHistory(res) {
+            var bx = document.getElementById("historyBox");
+            var badge = (res === "HEAD") ? `<span class="badge badge-h">H</span>` : `<span class="badge badge-t">T</span>`;
+            bx.innerHTML = badge + bx.innerHTML;
+        }
+    </script>
+</body>
+</html>

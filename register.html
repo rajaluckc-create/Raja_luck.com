@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Register - Raja Luck</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+        body { background-color: #ffffff; color: #333; }
+
+        /* --- HEADER & GRADIENT --- */
+        .top-bg { background: linear-gradient(135deg, #ff6b6b, #ff8e53); padding: 15px 20px 30px 20px; color: white; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .nav-btn { background: rgba(255, 255, 255, 0.2); border: none; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; }
+        .lang-btn { background: rgba(255, 255, 255, 0.2); border: none; color: white; padding: 5px 12px; border-radius: 20px; display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        .logo { font-size: 20px; font-weight: 900; letter-spacing: 1px; display: flex; align-items: center; gap: 5px; }
+        .page-title { font-size: 32px; font-weight: 500; margin-bottom: 5px; }
+        .subtitle { font-size: 14px; color: white; text-decoration: none; opacity: 0.9; }
+
+        /* --- FORM SECTION --- */
+        .form-container { padding: 20px; background: #ffffff; border-radius: 20px 20px 0 0; margin-top: -15px; }
+        .input-group { margin-bottom: 20px; }
+        .label-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 16px; font-weight: 700; color: #333; }
+        .icon-box { background: #ffe5e5; color: #ff6b6b; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+
+        .phone-input-wrapper { display: flex; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; background: #fafafa; }
+        .country-code { background: #fafafa; border: none; padding: 15px 10px; font-size: 16px; font-weight: 600; color: #333; outline: none; border-right: 1px solid #e0e0e0; }
+        .input-field { flex: 1; border: none; padding: 15px; font-size: 15px; background: transparent; outline: none; color: #333; }
+
+        .standard-input-wrapper { display: flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 12px; background: #fafafa; padding: 0 15px; }
+        .standard-input-wrapper input { flex: 1; border: none; padding: 15px 0; font-size: 15px; background: transparent; outline: none; color: #333; }
+        .eye-icon { color: #b2bec3; font-size: 18px; cursor: pointer; padding: 10px; }
+
+        .warning-text { color: #ff4757; font-size: 11px; margin-top: 8px; line-height: 1.4; }
+
+        .checkbox-row { display: flex; align-items: center; gap: 10px; margin: 20px 0; font-size: 13px; color: #555; }
+        .checkbox-row input { width: 18px; height: 18px; accent-color: #ff6b6b; cursor: pointer; }
+        .privacy-link { color: #ff4757; font-weight: 700; text-decoration: none; }
+
+        .btn-register { width: 100%; background: linear-gradient(90deg, #ff5e62, #ff9966); color: white; border: none; padding: 15px; border-radius: 30px; font-size: 18px; font-weight: 700; box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4); cursor: pointer; margin-bottom: 15px; transition: 0.2s; }
+        .btn-register:active { transform: scale(0.98); }
+        .btn-register:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        .btn-login { width: 100%; background: white; color: #ff6b6b; border: 1px solid #ff6b6b; padding: 15px; border-radius: 30px; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-login:active { transform: scale(0.98); background: #fff0f0; }
+
+        ::placeholder { color: #a4b0be; }
+
+        /* Custom Popup Alert */
+        #toastBox { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 12px 25px; border-radius: 30px; font-weight: 600; font-size: 14px; z-index: 9999; transition: 0.4s; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+        #toastBox.show { bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <div id="toastBox"><i class="fas fa-info-circle"></i> <span id="toastMsg">Message</span></div>
+
+    <div class="top-bg">
+        <div class="navbar">
+            <button class="nav-btn" onclick="history.back()"><i class="fas fa-chevron-left"></i></button>
+            <div class="logo">👑 RAJALUCK</div>
+            <button class="lang-btn"><i class="fas fa-globe"></i> EN</button>
+        </div>
+        <div class="page-title">create your account</div>
+        <a href="login.html" class="subtitle">i have account</a>
+    </div>
+
+    <div class="form-container">
+        
+        <div class="input-group">
+            <div class="label-row"><div class="icon-box"><i class="fas fa-mobile-alt"></i></div> log in via phone number</div>
+            <div class="phone-input-wrapper">
+                <select class="country-code"><option value="+91">+91</option></select>
+                <input type="tel" id="phone" class="input-field" placeholder="Please enter a phone number" maxlength="10">
+            </div>
+            <div class="warning-text">The registered phone number cannot start with 0!<br>Example: 9565218888</div>
+        </div>
+
+        <div class="input-group">
+            <div class="label-row"><div class="icon-box"><i class="fas fa-lock"></i></div> set a password</div>
+            <div class="standard-input-wrapper">
+                <input type="password" id="pass1" placeholder="please enterset a password">
+                <i class="far fa-eye eye-icon" onclick="togglePassword('pass1', this)"></i>
+            </div>
+            <div class="warning-text">Password must contain uppercase and lowercase letters A-Z and numbers 0-9 and have more than or equal to 8 digits</div>
+        </div>
+
+        <div class="input-group">
+            <div class="label-row"><div class="icon-box"><i class="fas fa-lock"></i></div> Confirm password</div>
+            <div class="standard-input-wrapper">
+                <input type="password" id="pass2" placeholder="please enterConfirm password">
+                <i class="far fa-eye eye-icon" onclick="togglePassword('pass2', this)"></i>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <div class="label-row"><div class="icon-box"><i class="fas fa-user-plus"></i></div> Invitation Code</div>
+            <div class="standard-input-wrapper">
+                <input type="text" id="inviteCode" placeholder="Please enter the invitation code (Optional)">
+            </div>
+        </div>
+
+        <div class="checkbox-row">
+            <input type="checkbox" id="privacyCheck" checked>
+            <label for="privacyCheck">I have read and agree <a href="#" class="privacy-link">Privacy Agreement</a></label>
+        </div>
+
+        <button class="btn-register" id="regBtn" onclick="handleRegister()">register</button>
+        <button class="btn-login" onclick="location.href='login.html'">log in</button>
+
+    </div>
+
+    <script>
+        // 1. Firebase Setup
+        var firebaseConfig = { 
+            apiKey: "AIzaSyA9a_UA1cbr7sx0G1lu90ig18DfEDvmvgk", 
+            authDomain: "ff-warzone-9c820.firebaseapp.com", 
+            projectId: "ff-warzone-9c820", 
+            storageBucket: "ff-warzone-9c820.firebasestorage.app", 
+            messagingSenderId: "267357764090", 
+            appId: "1:267357764090:web:0691111afd07cb0ff20c43" 
+        };
+        firebase.initializeApp(firebaseConfig);
+        var db = firebase.firestore();
+        var auth = firebase.auth();
+
+        // 🚨 AUTO-FILL INVITE CODE LOGIC 🚨
+        window.onload = function() {
+            var urlParams = new URLSearchParams(window.location.search);
+            var inviteCodeFromLink = urlParams.get('invite');
+            
+            if(inviteCodeFromLink) {
+                // बॉक्स में लिंक वाला कोड डाल देगा
+                document.getElementById('inviteCode').value = inviteCodeFromLink;
+                // कोड को लॉक कर देगा ताकि यूज़र उसे बदल ना सके (Optional: आप चाहो तो इसे हटा सकते हो)
+                document.getElementById('inviteCode').readOnly = true; 
+            }
+        };
+
+        // Custom Toast Message Function
+        function showToast(msg) {
+            var toast = document.getElementById("toastBox");
+            document.getElementById("toastMsg").innerText = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        // Eye Icon Toggle
+        function togglePassword(inputId, iconElement) {
+            var input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                iconElement.classList.replace("fa-eye", "fa-eye-slash");
+                iconElement.style.color = "#ff6b6b";
+            } else {
+                input.type = "password";
+                iconElement.classList.replace("fa-eye-slash", "fa-eye");
+                iconElement.style.color = "#b2bec3";
+            }
+        }
+
+        // --- REGISTER LOGIC ---
+        function handleRegister() {
+            var phone = document.getElementById("phone").value.trim();
+            var p1 = document.getElementById("pass1").value;
+            var p2 = document.getElementById("pass2").value;
+            var invite = document.getElementById("inviteCode").value.trim();
+            var check = document.getElementById("privacyCheck").checked;
+            var btn = document.getElementById("regBtn");
+
+            // VALIDATIONS
+            if (phone.length < 10 || phone.startsWith("0")) {
+                return showToast("Enter a valid 10-digit phone number!");
+            }
+            if (p1.length < 8) {
+                return showToast("Password must be at least 8 characters!");
+            }
+            if (p1 !== p2) {
+                return showToast("Passwords do not match!");
+            }
+            if (!check) {
+                return showToast("Please agree to the Privacy Agreement!");
+            }
+
+            // Start Loading
+            btn.innerText = "Registering...";
+            btn.disabled = true;
+
+            // SMART TRICK: Mobile + @rajaluck.com = Email for Firebase Auth
+            var fakeEmail = phone + "@rajaluck.com";
+
+            // Create Auth Account
+            auth.createUserWithEmailAndPassword(fakeEmail, p1)
+                .then(function(userCredential) {
+                    var user = userCredential.user;
+                    
+                    // Add details to Firestore Database
+                    return db.collection("users").doc(user.uid).set({
+                        uid: user.uid,
+                        mobile: phone,
+                        balance: 0, // STRICTLY ZERO BALANCE
+                        wager: 0,
+                        inviteCode: invite, // 🚨 यहाँ इन्वाइट कोड सेव हो जाएगा 🚨
+                        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                })
+                .then(function() {
+                    showToast("Account Created Successfully! 🎉");
+                    setTimeout(function() {
+                        window.location.href = "bingo.html"; // Go to Game
+                    }, 1000);
+                })
+                .catch(function(error) {
+                    btn.innerText = "register";
+                    btn.disabled = false;
+                    
+                    if(error.code === 'auth/email-already-in-use') {
+                        showToast("This Number is already registered! Please Log In.");
+                    } else {
+                        showToast("Error: " + error.message);
+                    }
+                });
+        }
+    </script>
+</body>
+</html>
